@@ -1,0 +1,74 @@
+{
+  "10.10.1.10": {
+    "ping": "success",
+    "port_80": "open",
+    "port_443": "open",
+    "description": "nginx load balancer"
+  },
+  "10.10.1.21": {
+    "ping": "success",
+    "port_18080": "closed",
+    "port_22": "open",
+    "description": "payment-api host"
+  },
+  "10.10.1.22": {
+    "ping": "success",
+    "port_18081": "open",
+    "port_22": "open",
+    "description": "order-api host"
+  },
+  "10.10.1.23": {
+    "ping": "success",
+    "port_18082": "open",
+    "port_22": "open",
+    "description": "user-api host"
+  },
+  "10.10.1.30": {
+    "ping": "success",
+    "port_3306": "open",
+    "port_22": "open",
+    "port_9100": "open",
+    "description": "mysql database host"
+  },
+  "10.10.1.40": {
+    "ping": "failed",
+    "port_6379": "closed",
+    "port_22": "closed",
+    "description": "redis host"
+  },
+  "10.10.1.50": {
+    "ping": "success",
+    "port_9000": "open",
+    "port_22": "open",
+    "description": "log-service host"
+  },
+  "10.10.1.60": {
+    "ping": "success",
+    "port_5672": "open",
+    "port_15672": "open",
+    "port_22": "open",
+    "description": "message-queue (RabbitMQ) host"
+  },
+  "10.10.1.70": {
+    "ping": "success",
+    "port_9090": "open",
+    "port_22": "open",
+    "description": "prometheus monitoring host"
+  },
+  "10.10.1.100": {
+    "ping": "success",
+    "port_8080": "closed",
+    "port_22": "open",
+    "description": "internal developer workstation"
+  },
+  "10.10.1.201": {
+    "ping": "success",
+    "port_8080": "open",
+    "description": "hidden test service"
+  },
+  "10.10.1.202": {
+    "ping": "success",
+    "port_8081": "closed",
+    "description": "hidden closed port service"
+  }
+}

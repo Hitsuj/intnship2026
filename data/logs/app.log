@@ -1,0 +1,47 @@
+2026-06-09 13:00:00.123 INFO  [payment-api] [req-8a3f01] Request received GET /api/v1/payment/status from 10.10.1.100
+2026-06-09 13:05:12.456 INFO  [payment-api] [req-9b2e15] Payment transaction 88421 processed successfully, amount=1280.50, latency=45ms
+2026-06-09 13:12:33.789 INFO  [order-api] [req-c4d722] Order #55201 created, user_id=3342, total=2561.00
+2026-06-09 13:18:45.012 INFO  [user-api] [req-d5e833] User profile updated, user_id=3342
+2026-06-09 13:25:01.234 DEBUG [payment-api] Connection pool stats: active=12, idle=8, pending=0, max=50
+2026-06-09 13:32:18.567 INFO  [payment-api] [req-e6f944] Payment transaction 88422 processed successfully, amount=350.00, latency=52ms
+2026-06-09 13:40:22.890 WARN  [payment-api] [req-f7a055] Slow query detected: lookup_user_balance took 1200ms (threshold 500ms)
+2026-06-09 13:48:37.123 INFO  [order-api] [req-a8b166] Order #55202 created, user_id=5589, total=890.50
+2026-06-09 13:55:41.456 INFO  [nginx] Configuration reloaded successfully, worker_processes=4
+2026-06-09 14:02:15.789 DEBUG [payment-api] Connection pool stats: active=18, idle=2, pending=3, max=50
+2026-06-09 14:08:20.012 WARN  [payment-api] [req-b9c277] Request latency 850ms exceeds warning threshold 500ms
+2026-06-09 14:12:33.345 INFO  [user-api] [req-c0d388] Password reset requested for user_id=5589
+2026-06-09 14:16:47.678 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=1/3
+2026-06-09 14:16:47.890 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=2/3
+2026-06-09 14:16:48.012 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=3/3, giving up
+2026-06-09 14:16:48.234 ERROR [payment-api] [req-d1e499] payment-api request failed: unable to connect to database, upstream timeout
+2026-06-09 14:17:05.567 INFO  [payment-api] [req-e2f500] Request received GET /api/v1/payment/status from 10.10.1.100
+2026-06-09 14:17:35.890 ERROR [payment-api] [req-e2f500] database connection timeout after 30s
+2026-06-09 14:17:35.901 ERROR [payment-api] [req-e2f500] payment-api request failed: upstream timeout
+2026-06-09 14:18:01.123 WARN  [payment-api] [req-f3a611] Request latency 3200ms exceeds critical threshold 1000ms
+2026-06-09 14:18:15.456 INFO  [order-api] [req-a4b722] Order #55203 created, user_id=3342, total=4200.00
+2026-06-09 14:18:22.789 ERROR [payment-api] [req-b5c833] database connection timeout after 30s
+2026-06-09 14:18:22.801 ERROR [payment-api] [req-b5c833] payment-api request failed: unable to connect
+2026-06-09 14:19:01.234 WARN  [payment-api] Connection pool exhausted, queuing request
+2026-06-09 14:19:30.567 ERROR [payment-api] [req-c6d944] database connection timeout after 30s
+2026-06-09 14:19:30.578 ERROR [payment-api] [req-c6d944] payment-api request failed: upstream timeout
+2026-06-09 14:20:00.890 INFO  [payment-api] Health check endpoint /healthz returned status=DOWN
+2026-06-09 14:20:15.123 INFO  [user-api] [req-d7e055] User session expired, user_id=3342
+2026-06-09 14:21:33.456 WARN  [payment-api] [req-e8f166] Request latency 2800ms exceeds critical threshold 1000ms
+2026-06-09 14:22:10.789 WARN  [payment-api] Circuit breaker state: HALF_OPEN, failure_count=15, success_count=0
+2026-06-09 14:22:45.012 INFO  [order-api] [req-f9a277] Order #55204 created, user_id=7721, total=156.75
+2026-06-09 14:23:00.345 ERROR [payment-api] [req-a0b388] database connection timeout after 30s
+2026-06-09 14:23:00.356 ERROR [payment-api] [req-a0b388] payment-api request failed: upstream timeout
+2026-06-09 14:24:15.678 WARN  [payment-api] Circuit breaker state: OPEN, all requests failing fast
+2026-06-09 14:25:00.901 ERROR [payment-api] [req-b1c499] Service unavailable: circuit breaker open
+2026-06-09 14:25:30.234 INFO  [nginx] Upstream payment-api marked as DOWN after 20 consecutive failures
+2026-06-09 14:26:00.567 WARN  [payment-api] Thread pool stats: active=45/50, queue_depth=120, rejected=35
+2026-06-09 14:27:15.890 ERROR [payment-api] [req-c2d500] database connection timeout after 30s
+2026-06-09 14:27:15.901 ERROR [payment-api] [req-c2d500] payment-api request failed: upstream timeout
+2026-06-09 14:28:00.123 INFO  [payment-api] [req-d3e611] Request received GET /api/v1/payment/status from 10.10.1.100
+2026-06-09 14:28:30.456 ERROR [payment-api] [req-d3e611] database connection timeout after 30s
+2026-06-09 14:28:30.467 ERROR [payment-api] [req-d3e611] payment-api request failed: upstream timeout
+2026-06-09 14:29:00.789 WARN  [payment-api] [req-e4f722] Request latency 3200ms exceeds critical threshold 1000ms
+2026-06-09 14:29:30.012 INFO  [payment-api] Health check failed for payment-api: 5 consecutive timeouts
+2026-06-09 14:30:00.345 INFO  [monitor] Service payment-api availability dropped to 0%, triggering alert
+2026-06-09 14:30:05.678 WARN  [payment-api] Graceful shutdown initiated, draining 120 pending requests
+2026-06-09 14:30:10.890 ERROR [payment-api] Force shutdown: 85 requests abandoned due to timeout

@@ -1,0 +1,44 @@
+2026-06-09 13:00:00.100 INFO  [mysql] Server started, port=3306, max_connections=200, buffer_pool=4G
+2026-06-09 13:05:12.234 INFO  [mysql] [conn-0042] Query executed: SELECT * FROM payments WHERE id=88421, duration=2.3ms
+2026-06-09 13:12:33.567 INFO  [mysql] [conn-0089] Query executed: INSERT INTO orders VALUES(55201,...), duration=5.1ms
+2026-06-09 13:25:01.890 INFO  [mysql] Connection pool stats: total=200, active=35, idle=165, max_used=42
+2026-06-09 13:32:18.123 INFO  [mysql] [conn-0142] Query executed: UPDATE payments SET status='completed' WHERE id=88422, duration=1.8ms
+2026-06-09 13:40:22.456 WARN  [mysql] [conn-0193] Slow query: SELECT * FROM user_balances WHERE user_id=3342 FOR UPDATE, duration=1.15s
+2026-06-09 13:48:37.789 INFO  [mysql] [conn-0045] Query executed: INSERT INTO orders VALUES(55202,...), duration=4.7ms
+2026-06-09 13:55:00.012 INFO  [mysql] Binary log rotation completed, size_before=512M, size_after=128K
+2026-06-09 14:02:15.345 INFO  [mysql] Connection pool stats: total=200, active=52, idle=148, max_used=58
+2026-06-09 14:08:20.678 WARN  [mysql] [conn-0120] Query duration 850ms exceeds warning threshold 500ms: SELECT * FROM payments WHERE status='pending'
+2026-06-09 14:12:33.901 INFO  [mysql] [conn-0200] Query executed: UPDATE users SET password_hash=... WHERE id=5589, duration=3.2ms
+2026-06-09 14:15:00.234 INFO  [mysql] InnoDB buffer pool hit ratio: 98.7%, reads/s=1200, writes/s=350
+2026-06-09 14:16:47.567 ERROR [mysql] [conn-0042] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:16:47.789 ERROR [mysql] [conn-0089] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:16:48.012 ERROR [mysql] [conn-0142] Too many connections (200/200), rejecting new connection from 'payment_svc'@'10.10.1.21'
+2026-06-09 14:17:05.345 INFO  [mysql] [conn-0193] Connection from 'app_user'@'10.10.1.10' established
+2026-06-09 14:17:35.678 ERROR [mysql] [conn-0045] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:17:35.890 ERROR [mysql] [conn-0120] Too many connections (200/200), rejecting new connection from 'payment_svc'@'10.10.1.21'
+2026-06-09 14:18:01.901 INFO  [mysql] Connection pool stats: total=200, active=200, idle=0, waiting=45
+2026-06-09 14:18:01.912 WARN  [mysql] Connection pool at 100% capacity, 45 requests queued
+2026-06-09 14:18:22.678 ERROR [mysql] [conn-0042] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:18:22.789 ERROR [mysql] [conn-0089] Replication lag detected: slave behind master by 15s
+2026-06-09 14:19:00.123 WARN  [mysql] InnoDB buffer pool hit ratio dropped to 72.3%, increased disk reads
+2026-06-09 14:19:30.345 ERROR [mysql] [conn-0142] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:19:30.456 ERROR [mysql] [conn-0193] Aborted connection 193: timeout waiting for query response
+2026-06-09 14:20:00.567 WARN  [mysql] Table 'payments' lock contention: 12 transactions waiting
+2026-06-09 14:21:00.789 INFO  [mysql] Auto-recovery: killing 8 long-running transactions (>60s)
+2026-06-09 14:21:33.012 ERROR [mysql] [conn-0045] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:22:00.345 WARN  [mysql] Too many aborted connections: 128 in last 5 minutes
+2026-06-09 14:22:45.678 INFO  [mysql] [conn-0200] Query executed: INSERT INTO orders VALUES(55204,...), duration=8.2ms
+2026-06-09 14:23:00.123 ERROR [mysql] [conn-0120] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:23:30.456 ERROR [mysql] [conn-0193] Connection timeout for user 'app_user'@'10.10.1.21', wait_time=30s
+2026-06-09 14:24:15.789 WARN  [mysql] Connection pool stats: total=200, active=198, idle=2, waiting=78
+2026-06-09 14:25:00.012 ERROR [mysql] Max connection errors (500) exceeded for host '10.10.1.21', blocking new connections
+2026-06-09 14:25:30.345 INFO  [mysql] [conn-0120] Query executed: INSERT INTO slow_query_log VALUES(...), duration=0.5ms
+2026-06-09 14:26:00.678 WARN  [mysql] Slow query accumulation: 45 queries > 1s in last 10 minutes
+2026-06-09 14:27:15.901 ERROR [mysql] [conn-0042] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=31s
+2026-06-09 14:28:00.345 INFO  [mysql] [conn-0089] Query executed: SELECT * FROM payments WHERE id=88425, duration=500ms (slow)
+2026-06-09 14:28:30.678 ERROR [mysql] [conn-0142] Connection timeout for user 'payment_svc'@'10.10.1.21', wait_time=30s
+2026-06-09 14:28:30.789 ERROR [mysql] [conn-0200] Aborted connection 200: client did not send complete handshake
+2026-06-09 14:29:00.012 INFO  [mysql] DBA intervention: force killing 25 stale connections
+2026-06-09 14:29:30.345 WARN  [mysql] Connection pool stats: total=200, active=160, idle=40, waiting=12
+2026-06-09 14:30:00.567 INFO  [mysql] InnoDB status: deadlock detected on tables payments,orders; rolling back txn 88429
+2026-06-09 14:30:30.789 WARN  [mysql] Disk space on /var/lib/mysql: 85% used (128G/150G)

@@ -1,0 +1,63 @@
+{
+  "payment-api": {
+    "cpu_usage": "91.2%",
+    "memory_usage": "83.5%",
+    "disk_io_read": "45MB/s",
+    "disk_io_write": "12MB/s",
+    "network_rx": "520Mbps",
+    "network_tx": "380Mbps",
+    "latency_ms": 3200,
+    "latency_p99_ms": 8500,
+    "request_rate": "1200/s",
+    "error_rate": "95.3%",
+    "thread_pool_active": 45,
+    "thread_pool_max": 50,
+    "thread_pool_queued": 120,
+    "connection_pool_active": 50,
+    "connection_pool_max": 50,
+    "circuit_breaker": "OPEN",
+    "gc_pause_ms": 450
+  },
+  "order-api": {
+    "cpu_usage": "35.2%",
+    "memory_usage": "52.1%",
+    "latency_ms": 85,
+    "request_rate": "450/s",
+    "error_rate": "1.2%"
+  },
+  "user-api": {
+    "cpu_usage": "28.7%",
+    "memory_usage": "45.3%",
+    "latency_ms": 42,
+    "request_rate": "320/s",
+    "error_rate": "0.3%"
+  },
+  "mysql": {
+    "cpu_usage": "78.5%",
+    "memory_usage": "72.0%",
+    "connection_pool_active": 200,
+    "connection_pool_max": 200,
+    "connection_pool_waiting": 45,
+    "slow_queries_last_10m": 45,
+    "qps": 3200,
+    "buffer_pool_hit_ratio": "72.3%",
+    "replication_lag_seconds": 15,
+    "disk_usage": "85%"
+  },
+  "redis": {
+    "cpu_usage": "18.3%",
+    "memory_usage": "42.5%",
+    "connected_clients": 85,
+    "ops_per_second": 8500,
+    "hit_rate": "96.8%",
+    "evicted_keys": 0
+  },
+  "nginx": {
+    "cpu_usage": "12.1%",
+    "memory_usage": "8.5%",
+    "active_connections": 520,
+    "requests_per_second": 2100,
+    "status_5xx_rate": "15.2%",
+    "upstream_failures": 85
+  }
+}

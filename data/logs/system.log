@@ -1,0 +1,36 @@
+2026-06-09 12:00:00.000 INFO  [system] Host 10.10.1.21 boot sequence complete, kernel=5.15.0-102-generic
+2026-06-09 12:05:00.123 INFO  [system] System services started: sshd, cron, docker, nginx, payment-api (pid=2841)
+2026-06-09 12:10:00.456 INFO  [cron] Job log_rotate executed: compressed 12 log files, freed 2.1G
+2026-06-09 12:30:00.789 INFO  [cron] Job backup executed: /data/backup → /mnt/nfs/backups, 45G transferred
+2026-06-09 13:00:00.012 INFO  [system] System uptime: 1h 0m, load average: 1.2, 0.9, 0.7
+2026-06-09 13:15:00.345 WARN  [monitor] CPU temperature: 62°C, fan speed: 3200 RPM
+2026-06-09 13:30:00.678 INFO  [system] Memory stats: total=32G, used=18G (56%), available=14G, swap=0
+2026-06-09 13:45:00.901 INFO  [system] Disk usage on /dev/sda1: 68% (340G/500G), inodes: 42% used
+2026-06-09 14:00:00.234 INFO  [system] System uptime: 2h 0m, load average: 1.8, 1.3, 1.0
+2026-06-09 14:05:00.567 INFO  [docker] Container payment-api (a3f8b2c1) health: healthy, restart_count=0
+2026-06-09 14:10:00.890 INFO  [docker] Container mysql (b4e9c3d2) health: healthy, restart_count=0
+2026-06-09 14:12:00.123 INFO  [monitor] Network throughput: eth0 RX=850Mbps, TX=420Mbps
+2026-06-09 14:14:00.456 WARN  [monitor] High context switch rate detected: 85,000/s (baseline 45,000/s)
+2026-06-09 14:15:00.789 INFO  [system] System uptime: 2h 15m, load average: 2.5, 1.8, 1.4
+2026-06-09 14:16:00.012 WARN  [monitor] CPU iowait spike: 25% (baseline 3%), possible I/O contention
+2026-06-09 14:17:00.345 INFO  [docker] Container payment-api (a3f8b2c1) health: unhealthy, consecutive_failures=2
+2026-06-09 14:18:00.678 ERROR [monitor] System load critical: load average 4.5, CPU iowait 35%
+2026-06-09 14:19:00.901 WARN  [monitor] Disk I/O latency spike: avg=120ms (baseline 8ms) on /dev/sda1
+2026-06-09 14:20:00.234 INFO  [system] System uptime: 2h 20m, load average: 5.2, 3.8, 2.5
+2026-06-09 14:20:30.567 INFO  [cron] Job log_rotate executed: compressed 8 log files, freed 0.8G
+2026-06-09 14:21:00.890 WARN  [monitor] File descriptor usage: 82,000/100,000 (82%), trending up
+2026-06-09 14:22:00.123 INFO  [system] Memory stats: total=32G, used=24G (75%), available=8G, swap=512M
+2026-06-09 14:23:00.456 WARN  [monitor] Swap usage detected: 512M, possible memory pressure
+2026-06-09 14:24:00.789 INFO  [monitor] Network throughput: eth0 RX=1.2Gbps, TX=650Mbps
+2026-06-09 14:25:00.012 WARN  [docker] Container payment-api (a3f8b2c1) restarting due to health check failure
+2026-06-09 14:25:30.345 INFO  [docker] Container payment-api (a3f8b2c1) restarted, new pid=3952
+2026-06-09 14:26:00.678 INFO  [system] System uptime: 2h 26m, load average: 4.8, 4.2, 3.1
+2026-06-09 14:26:30.901 WARN  [monitor] CPU temperature: 78°C, approaching thermal throttle threshold (80°C)
+2026-06-09 14:27:00.234 WARN  [docker] Container payment-api (a3f8b2c1) health: unhealthy, consecutive_failures=3
+2026-06-09 14:27:30.567 INFO  [system] OOM killer status: inactive, no processes killed
+2026-06-09 14:28:00.890 ERROR [monitor] Service payment-api availability: 0%, alert triggered
+2026-06-09 14:28:30.123 WARN  [monitor] CPU temperature: 79°C, fan speed: 5800 RPM (max)
+2026-06-09 14:29:00.456 INFO  [system] System uptime: 2h 29m, load average: 4.2, 4.0, 3.5
+2026-06-09 14:29:15.789 INFO  [docker] Container payment-api (a3f8b2c1) health: starting, consecutive_success=1
+2026-06-09 14:30:00.012 INFO  [monitor] System health check: CPU=HIGH, Memory=WARN, Disk=OK, Network=OK, Services=CRITICAL
+2026-06-09 14:30:15.345 INFO  [system] Disk usage on /dev/sda1: 72% (360G/500G), inodes: 45% used

@@ -1,0 +1,90 @@
+{
+  "payment-api": {
+    "status": "down",
+    "port": 18080,
+    "host": "10.10.1.21",
+    "process_id": 3952,
+    "uptime": "0h 4m",
+    "restart_count": 2,
+    "last_error": "database connection timeout",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "unhealthy"
+  },
+  "order-api": {
+    "status": "running",
+    "port": 18081,
+    "host": "10.10.1.22",
+    "process_id": 4102,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "user-api": {
+    "status": "running",
+    "port": 18082,
+    "host": "10.10.1.23",
+    "process_id": 4201,
+    "uptime": "2h 28m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "mysql": {
+    "status": "running",
+    "port": 3306,
+    "host": "10.10.1.30",
+    "process_id": 1523,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "redis": {
+    "status": "running",
+    "port": 6379,
+    "host": "10.10.1.40",
+    "process_id": 1680,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "nginx": {
+    "status": "running",
+    "port": 80,
+    "host": "10.10.1.10",
+    "process_id": 1200,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "log-service": {
+    "status": "running",
+    "port": 9000,
+    "host": "10.10.1.50",
+    "process_id": 3500,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  },
+  "message-queue": {
+    "status": "running",
+    "port": 5672,
+    "host": "10.10.1.60",
+    "process_id": 2300,
+    "uptime": "2h 30m",
+    "restart_count": 0,
+    "last_error": "none",
+    "last_health_check": "2026-06-09 14:30:00",
+    "health_status": "healthy"
+  }
+}
