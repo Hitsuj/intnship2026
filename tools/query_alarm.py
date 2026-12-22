@@ -6,9 +6,9 @@ import os
 @tool
 def query_alarm(service_name: str) -> str:
     """
-    查询指定服务的告警信息。
-    输入：服务名称，例如 payment-api
-    输出：告警名称、级别、状态、触发时间
+    Query alarm information for a service.
+    Input: service name, e.g. payment-api
+    Output: alarm name, severity, status, fired time
     """
     data_path = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
@@ -20,19 +20,19 @@ def query_alarm(service_name: str) -> str:
             alarms = json.load(f)
 
         if service_name not in alarms:
-            return f"未找到 '{service_name}' 的告警信息"
+            return f"No alarm found for '{service_name}'"
 
         info = alarms[service_name]
         return (
-            f"告警名称：{info.get('alarm_name')}\n"
-            f"告警级别：{info.get('severity')}\n"
-            f"当前状态：{info.get('status')}\n"
-            f"触发时间：{info.get('fired_at', '未知')}\n"
-            f"告警描述：{info.get('description', '无')}"
+            f"Alarm: {info.get('alarm_name')}\n"
+            f"Severity: {info.get('severity')}\n"
+            f"Status: {info.get('status')}\n"
+            f"Fired at: {info.get('fired_at', 'unknown')}\n"
+            f"Description: {info.get('description', 'none')}"
         )
     except FileNotFoundError:
-        return "错误：告警数据文件不存在"
+        return "Error: alarm data file does not exist"
     except json.JSONDecodeError:
-        return "错误：告警数据文件格式错误"
+        return "Error: alarm data file is malformed"
     except Exception as e:
-        return f"查询告警时出错：{str(e)}"
+        return f"Error while querying alarms: {str(e)}"

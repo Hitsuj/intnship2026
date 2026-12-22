@@ -10,7 +10,7 @@ from tools.query_alarm import query_alarm
 from tools.check_connectivity import check_connectivity
 
 def build_agent():
-    """构建并返回 LangChain Agent Executor"""
+    """Build and return the LangChain AgentExecutor."""
     llm = build_llm()
 
     tools = [

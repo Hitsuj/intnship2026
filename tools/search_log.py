@@ -5,9 +5,9 @@ import os
 @tool
 def search_log(keyword: str) -> str:
     """
-    根据关键字检索日志。
-    输入：关键字，例如 timeout、payment-api、database、ERROR
-    输出：匹配的关键日志行
+    Search logs by keyword.
+    Input: keyword, e.g. timeout, payment-api, database, ERROR
+    Output: matching log lines
     """
     logs_dir = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
@@ -18,7 +18,7 @@ def search_log(keyword: str) -> str:
 
     try:
         if not os.path.isdir(logs_dir):
-            return "错误：日志目录不存在"
+            return "Error: log directory does not exist"
 
         for log_file in sorted(os.listdir(logs_dir)):
             if log_file.endswith(".log"):
@@ -29,8 +29,8 @@ def search_log(keyword: str) -> str:
                             results.append(f"[{log_file}] {line.strip()}")
 
         if not results:
-            return f"未找到包含 '{keyword}' 的日志记录"
+            return f"No log records found containing '{keyword}'"
 
         return "\n".join(results[:20])
     except Exception as e:
-        return f"检索日志时出错：{str(e)}"
+        return f"Error while searching logs: {str(e)}"

@@ -1,23 +1,23 @@
-# 智能运维故障分析报告
+# AI Ops Failure Analysis Report
 
-## 一、故障摘要
-根据对支付API服务及相关服务的分析，现总结如下：
+## 1. Failure Summary
+Based on the analysis of the payment API service and related services, the summary is as follows:
 
-## 二、用户问题
-payment-api 不可用，请分析原因
+## 2. User Question
+payment-api is unavailable, please analyze the cause
 
-## 三、调用工具
-1. **工具名称**: check_service
-   - **输入参数**: {'service_name': 'payment-api'}
-   - **返回内容预览**: 服务名称：payment-api
-运行状态：down
-主机地址：10.10.1.21
-端口：18080
-最近错误：database connection timeout
+## 3. Tools Called
+1. **Tool**: check_service
+   - **Input**: {'service_name': 'payment-api'}
+   - **Result preview**: Service: payment-api
+Status: down
+Host: 10.10.1.21
+Port: 18080
+Last error: database connection timeout
 
-2. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'payment-api'}
-   - **返回内容预览**: 指标数据 - payment-api:
+2. **Tool**: query_metrics
+   - **Input**: {'service_name': 'payment-api'}
+   - **Result preview**: Metrics - payment-api:
   cpu_usage: 91.2%
   memory_usage: 83.5%
   disk_io_read: 45MB/s
@@ -28,27 +28,27 @@ payment-api 不可用，请分析原因
   latency_p99_ms: 8500
   requ
 
-3. **工具名称**: query_alarm
-   - **输入参数**: {'service_name': 'payment-api'}
-   - **返回内容预览**: 告警名称：payment-api unavailable
-告警级别：P1
-当前状态：firing
-触发时间：2026-06-09 14:28:00
-告警描述：payment-api 服务不可用，可用性降至 0%，影响支付业务
+3. **Tool**: query_alarm
+   - **Input**: {'service_name': 'payment-api'}
+   - **Result preview**: Alarm: payment-api unavailable
+Severity: P1
+Status: firing
+Fired at: 2026-06-09 14:28:00
+Description: payment-api is unavailable; availability dropped to 0%, impacting the payment business
 
-4. **工具名称**: search_log
-   - **输入参数**: {'keyword': 'timeout'}
-   - **返回内容预览**: [app.log] 2026-06-09 14:16:47.678 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=1/3
+4. **Tool**: search_log
+   - **Input**: {'keyword': 'timeout'}
+   - **Result preview**: [app.log] 2026-06-09 14:16:47.678 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=1/3
 [app.log] 2026-06-09 14:16:47.890 ERROR [payment-api] [req-d1e499] database connecti
 
-5. **工具名称**: search_log
-   - **输入参数**: {'keyword': 'payment-api'}
-   - **返回内容预览**: [app.log] 2026-06-09 13:00:00.123 INFO  [payment-api] [req-8a3f01] Request received GET /api/v1/payment/status from 10.10.1.100
+5. **Tool**: search_log
+   - **Input**: {'keyword': 'payment-api'}
+   - **Result preview**: [app.log] 2026-06-09 13:00:00.123 INFO  [payment-api] [req-8a3f01] Request received GET /api/v1/payment/status from 10.10.1.100
 [app.log] 2026-06-09 13:05:12.456 INFO  [payment-api] [req-9b2e15] Payme
 
-6. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'nginx'}
-   - **返回内容预览**: 指标数据 - nginx:
+6. **Tool**: query_metrics
+   - **Input**: {'service_name': 'nginx'}
+   - **Result preview**: Metrics - nginx:
   cpu_usage: 12.1%
   memory_usage: 8.5%
   active_connections: 520
@@ -56,9 +56,9 @@ payment-api 不可用，请分析原因
   status_5xx_rate: 15.2%
   upstream_failures: 85
 
-7. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'mysql'}
-   - **返回内容预览**: 指标数据 - mysql:
+7. **Tool**: query_metrics
+   - **Input**: {'service_name': 'mysql'}
+   - **Result preview**: Metrics - mysql:
   cpu_usage: 78.5%
   memory_usage: 72.0%
   connection_pool_active: 200
@@ -68,9 +68,9 @@ payment-api 不可用，请分析原因
   qps: 3200
   buffer_pool_hit_
 
-8. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'redis'}
-   - **返回内容预览**: 指标数据 - redis:
+8. **Tool**: query_metrics
+   - **Input**: {'service_name': 'redis'}
+   - **Result preview**: Metrics - redis:
   cpu_usage: 18.3%
   memory_usage: 42.5%
   connected_clients: 85
@@ -78,21 +78,21 @@ payment-api 不可用，请分析原因
   hit_rate: 96.8%
   evicted_keys: 0
 
-9. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'cache'}
-   - **返回内容预览**: 未找到 'cache' 的指标数据
+9. **Tool**: query_metrics
+   - **Input**: {'service_name': 'cache'}
+   - **Result preview**: No metrics found for 'cache'
 
-10. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'database'}
-   - **返回内容预览**: 未找到 'database' 的指标数据
+10. **Tool**: query_metrics
+   - **Input**: {'service_name': 'database'}
+   - **Result preview**: No metrics found for 'database'
 
-11. **工具名称**: query_metrics
-   - **输入参数**: {'service_name': 'monitoring'}
-   - **返回内容预览**: 未找到 'monitoring' 的指标数据
+11. **Tool**: query_metrics
+   - **Input**: {'service_name': 'monitoring'}
+   - **Result preview**: No metrics found for 'monitoring'
 
-12. **工具名称**: check_connectivity
-   - **输入参数**: {'target': 'payment-api'}
-   - **返回内容预览**: {
+12. **Tool**: check_connectivity
+   - **Input**: {'target': 'payment-api'}
+   - **Result preview**: {
   "target": "payment-api",
   "ip": "payment-api",
   "port": "",
@@ -103,52 +103,52 @@ payment-api 不可用，请分析原因
 
 
 
-## 四、关键证据
-- **check_service**: 服务名称：payment-api
-运行状态：down
-主机地址：10.10.1.21
-端口：18080
-最近错误：database connection timeout
-- **query_metrics**: 指标数据 - payment-api:
+## 4. Key Evidence
+- **check_service**: Service: payment-api
+Status: down
+Host: 10.10.1.21
+Port: 18080
+Last error: database connection timeout
+- **query_metrics**: Metrics - payment-api:
   cpu_usage: 91.2%
   memory_usage: 83.5%
   disk_io_read: 45MB/s
   disk_io_write: 12MB/s
   network_rx: 520Mbps
   network_tx: 380Mbp
-- **query_alarm**: 告警名称：payment-api unavailable
-告警级别：P1
-当前状态：firing
-触发时间：2026-06-09 14:28:00
-告警描述：payment-api 服务不可用，可用性降至 0%，影响支付业务
+- **query_alarm**: Alarm: payment-api unavailable
+Severity: P1
+Status: firing
+Fired at: 2026-06-09 14:28:00
+Description: payment-api is unavailable; availability dropped to 0%, impacting the payment business
 - **search_log**: [app.log] 2026-06-09 14:16:47.678 ERROR [payment-api] [req-d1e499] database connection timeout after 30s, retry=1/3
 [app.log] 2026-06-09 14:16:47.890 
 - **search_log**: [app.log] 2026-06-09 13:00:00.123 INFO  [payment-api] [req-8a3f01] Request received GET /api/v1/payment/status from 10.10.1.100
 [app.log] 2026-06-09 1
-- **query_metrics**: 指标数据 - nginx:
+- **query_metrics**: Metrics - nginx:
   cpu_usage: 12.1%
   memory_usage: 8.5%
   active_connections: 520
   requests_per_second: 2100
   status_5xx_rate: 15.2%
   upstream_failur
-- **query_metrics**: 指标数据 - mysql:
+- **query_metrics**: Metrics - mysql:
   cpu_usage: 78.5%
   memory_usage: 72.0%
   connection_pool_active: 200
   connection_pool_max: 200
   connection_pool_waiting: 45
   slow_q
-- **query_metrics**: 指标数据 - redis:
+- **query_metrics**: Metrics - redis:
   cpu_usage: 18.3%
   memory_usage: 42.5%
   connected_clients: 85
   ops_per_second: 8500
   hit_rate: 96.8%
   evicted_keys: 0
-- **query_metrics**: 未找到 'cache' 的指标数据
-- **query_metrics**: 未找到 'database' 的指标数据
-- **query_metrics**: 未找到 'monitoring' 的指标数据
+- **query_metrics**: No metrics found for 'cache'
+- **query_metrics**: No metrics found for 'database'
+- **query_metrics**: No metrics found for 'monitoring'
 - **check_connectivity**: {
   "target": "payment-api",
   "ip": "payment-api",
@@ -159,20 +159,20 @@ payment-api 不可用，请分析原因
 }
 
 
-## 五、根因分析
-根据对支付API服务及相关服务的分析，现总结如下：
+## 5. Root Cause Analysis
+Based on the analysis of the payment API service and related services, the summary is as follows:
 
-## 故障摘要
+## Failure Summary
 
-支付API服务（payment-api）当前处于**不可用状态（down）**，告警级别为**P1**，影响支付业务。服务
+The payment API service (payment-api) is currently **unavailable (down)**, with a **P1** alarm, impacting the payment business. The service
 
-## 六、处理建议
-详见根因分析部分。
+## 6. Recommended Actions
+See the Root Cause Analysis section.
 
-## 七、后续观察项
-- 持续监控相关指标
-- 验证处理措施效果
-- 更新运维知识库
+## 7. Follow-up Checks
+- Keep monitoring the related metrics
+- Verify the effect of remediation actions
+- Update the operations knowledge base
 
-## 八、报告生成时间
+## 8. Report Generated At
 2026-10-29 03:00:43

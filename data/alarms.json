@@ -5,9 +5,9 @@
     "status": "firing",
     "fired_at": "2026-06-09 14:28:00",
     "duration": "2m",
-    "description": "payment-api 服务不可用，可用性降至 0%，影响支付业务",
+    "description": "payment-api is unavailable; availability dropped to 0%, impacting the payment business",
     "affected_services": ["order-api", "nginx"],
-    "escalation": "已通知值班长和二线"
+    "escalation": "On-call lead and second-line support notified"
   },
   "payment-api-latency": {
     "alarm_name": "payment-api high latency",
@@ -15,9 +15,9 @@
     "status": "firing",
     "fired_at": "2026-06-09 14:18:00",
     "duration": "12m",
-    "description": "payment-api 延迟持续超过 1000ms 阈值，当前 P50=3200ms",
+    "description": "payment-api latency has stayed above the 1000ms threshold; current P50=3200ms",
     "affected_services": ["payment-api"],
-    "escalation": "无"
+    "escalation": "none"
   },
   "mysql-connections": {
     "alarm_name": "mysql connection pool exhausted",
@@ -25,9 +25,9 @@
     "status": "firing",
     "fired_at": "2026-06-09 14:16:48",
     "duration": "13m",
-    "description": "MySQL 连接池耗尽 200/200，积压 45 个连接请求",
+    "description": "MySQL connection pool exhausted (200/200) with 45 connection requests queued",
     "affected_services": ["payment-api"],
-    "escalation": "已通知 DBA"
+    "escalation": "DBA notified"
   },
   "mysql-replication": {
     "alarm_name": "mysql replication lag",
@@ -35,9 +35,9 @@
     "status": "firing",
     "fired_at": "2026-06-09 14:18:22",
     "duration": "11m",
-    "description": "MySQL 主从复制延迟 15s，超过阈值 5s",
+    "description": "MySQL replication lag is 15s, exceeding the 5s threshold",
     "affected_services": ["mysql-read-replica"],
-    "escalation": "无"
+    "escalation": "none"
   },
   "redis-memory": {
     "alarm_name": "redis memory usage high",
@@ -45,8 +45,8 @@
     "status": "cleared",
     "fired_at": "2026-06-09 13:40:00",
     "duration": "0m",
-    "description": "Redis 内存使用率短暂达到 85%，后自动恢复",
+    "description": "Redis memory usage briefly reached 85% and then recovered automatically",
     "affected_services": ["redis"],
-    "escalation": "无"
+    "escalation": "none"
   }
 }

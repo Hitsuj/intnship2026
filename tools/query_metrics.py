@@ -6,9 +6,9 @@ import os
 @tool
 def query_metrics(service_name: str) -> str:
     """
-    查询指定服务或主机的性能指标。
-    输入：服务名称或主机标识，例如 payment-api
-    输出：CPU、内存、磁盘、延迟等指标数据
+    Query performance metrics for a service or host.
+    Input: service name or host identifier, e.g. payment-api
+    Output: CPU, memory, disk, latency and other metrics
     """
     data_path = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
@@ -20,17 +20,17 @@ def query_metrics(service_name: str) -> str:
             metrics = json.load(f)
 
         if service_name not in metrics:
-            return f"未找到 '{service_name}' 的指标数据"
+            return f"No metrics found for '{service_name}'"
 
         info = metrics[service_name]
-        lines = [f"指标数据 - {service_name}:"]
+        lines = [f"Metrics - {service_name}:"]
         for key, value in info.items():
             lines.append(f"  {key}: {value}")
 
         return "\n".join(lines)
     except FileNotFoundError:
-        return "错误：指标数据文件不存在"
+        return "Error: metrics data file does not exist"
     except json.JSONDecodeError:
-        return "错误：指标数据文件格式错误"
+        return "Error: metrics data file is malformed"
     except Exception as e:
-        return f"查询指标时出错：{str(e)}"
+        return f"Error while querying metrics: {str(e)}"

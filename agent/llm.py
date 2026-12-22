@@ -4,7 +4,7 @@ import os
 from pydantic import SecretStr
 
 def load_llm_config():
-    """从配置文件加载 LLM 配置"""
+    """Load the LLM configuration from the config file."""
     config_path = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
         "config", "llm.yaml"
@@ -14,7 +14,7 @@ def load_llm_config():
 
 
 def build_llm():
-    """构建并返回 ChatOpenAI 实例"""
+    """Build and return a ChatOpenAI instance."""
     config = load_llm_config()["llm"]
 
     llm = ChatOpenAI(

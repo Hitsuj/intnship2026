@@ -5,13 +5,13 @@ import os
 
 def check_connectivity_json(target: str) -> dict:
     """
-    将连通性检查结果以 JSON dict 返回，方便自动评分。
+    Return the connectivity check result as a JSON-serializable dict (convenient for automated scoring).
 
-    参数:
-        target: 目标主机，格式为 IP 或 IP:端口
+    Args:
+        target: target host, format IP or IP:port
 
-    返回:
-        dict，包含 target、ip、port、ping、port_status、conclusion 字段
+    Returns:
+        dict with target, ip, port, ping, port_status, conclusion fields
     """
     data_path = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
@@ -23,11 +23,11 @@ def check_connectivity_json(target: str) -> dict:
             data = json.load(f)
 
         if ":" in target:
-            # 只切一次，避免 IPv6 地址或多个冒号导致解包失败
+            # Split only once so IPv6 addresses or multiple colons do not break unpacking
             ip, port = target.split(":", 1)
         else:
             ip, port = target, ""
-        # 未指定端口时 port_status 为 none，而不是 unknown
+        # Without an explicit port, port_status is "none" rather than "unknown"
         port_status = "none" if not port else "unknown"
         ping_status = "unknown"
         conclusion = "unknown"
@@ -67,9 +67,9 @@ def check_connectivity_json(target: str) -> dict:
 @tool
 def check_connectivity(target: str) -> str:
     """
-    检查目标主机的网络连通性和端口状态。
-    输入格式：IP 或 IP:端口。
-    当日志或服务错误中出现 connection timeout、no route to host、
-    connection refused、port closed 时必须调用此工具。
+    Check network connectivity and port status of a target host.
+    Input format: IP or IP:port.
+    Must be called when logs or service errors mention connection timeout,
+    no route to host, connection refused, or port closed.
     """
     return json.dumps(check_connectivity_json(target), ensure_ascii=False, indent=2)

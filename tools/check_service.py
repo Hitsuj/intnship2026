@@ -7,28 +7,28 @@ import os.path as path
 @tool
 def check_service(service_name: str) -> str:
     """
-    查询指定服务的运行状态。
-    输入：服务名称，例如 payment-api、nginx、mysql
-    输出：服务运行状态和简要说明
+    Query the running status of a service.
+    Input: service name, e.g. payment-api, nginx, mysql
+    Output: service status and a short description
     """
     data_path = path.join(path.dirname(path.dirname(__file__)), "data", "services.json")
     try:
         with open(data_path, "r", encoding="utf-8") as f:
             services_data = json.load(f)
         if service_name not in services_data:
-            return f"服务 {service_name} 数据不存在。"
+            return f"No data found for service '{service_name}'."
         info = services_data[service_name]
-        # 逐行拼接，避免三引号把源码缩进带进工具返回值
+        # Build the output line by line so source indentation is not included in the tool result
         return (
-            f"服务名称：{service_name}\n"
-            f"运行状态：{info.get('status', '未知')}\n"
-            f"主机地址：{info.get('host', '未知')}\n"
-            f"端口：{info.get('port', '未知')}\n"
-            f"最近错误：{info.get('last_error', '无')}"
+            f"Service: {service_name}\n"
+            f"Status: {info.get('status', 'unknown')}\n"
+            f"Host: {info.get('host', 'unknown')}\n"
+            f"Port: {info.get('port', 'unknown')}\n"
+            f"Last error: {info.get('last_error', 'none')}"
         )
     except FileNotFoundError:
-        return f"服务数据文件 {data_path} 不存在。"
+        return f"Service data file {data_path} does not exist."
     except json.JSONDecodeError:
-        return f"服务数据文件 {data_path} 格式错误，无法解析为 JSON。"
+        return f"Service data file {data_path} is malformed and cannot be parsed as JSON."
     except Exception as e:
-        return f"查询服务状态时出错：{str(e)}"
+        return f"Error while checking service status: {str(e)}"
