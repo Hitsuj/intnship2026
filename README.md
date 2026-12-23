@@ -41,6 +41,7 @@ with Docker**, replace the mock tools with **real Docker-based tools**, and fina
 | Audience | Undergraduate students with basic Python knowledge |
 | Runtime | Everything runs locally on your own laptop — no cloud accounts required |
 | Tools | Git, Python, Ollama (local LLM), Streamlit, LangChain, Docker Desktop |
+| Deliverables | Code via pull requests; non-code files (notes, demos, screenshots, slides) in `evaluation/` |
 
 ### 1.3 Prerequisites
 
@@ -97,6 +98,8 @@ A local web application where a student can:
 | `config/llm.yaml` | LLM configuration (provider, base URL, model name, temperature). |
 | `requirements.txt` | Python dependencies. |
 | `output/report.md` | An example of a generated report. |
+| `evaluation/` | **Your non-code deliverables go here** — notes, demo transcripts, screenshots, report copies, slides (see [Section 2.4](#24-where-to-put-your-deliverables-the-evaluation-folder)). |
+| `docs/internship-weekly-plan.xlsx` | Weekly plan and grading rubric spreadsheet (derived from this README). |
 
 The five existing tools:
 
@@ -161,6 +164,32 @@ In the app you will see:
 
 > **Tip:** if the answer looks poor, check whether the model actually called tools. Small models
 > sometimes ignore tool calls. See [Section 7](#7-mentor-notes) for model recommendations.
+
+### 2.4 Where to put your deliverables: the `evaluation/` folder
+
+All **code** (app, tools, Docker files, tests) goes into the repository as usual and is delivered
+through pull requests. **All non-code deliverables — notes, transcripts, screenshots, report copies,
+slides — must be committed in the `evaluation/` folder** at the repository root, in the same PR as
+that week's code. Use exactly the file names below; the mentor and the grading rubric refer to them.
+
+```
+evaluation/
+├── week1-setup-notes.md         # Week 1: OS, versions, commands, problems & fixes
+├── week1-app-screenshot.png     # Week 1: screenshot of the app answering the sample question
+├── week2-architecture-notes.md  # Week 2: request flow in your own words
+├── week3-prompt-experiments.md  # Week 3: the 3 prompt experiments and conclusions
+├── week5-running-the-stack.md   # Week 5: how to start/stop the Docker stack
+├── week6-diagnosis.md           # Week 6: live diagnosis demo transcript
+├── week7-remediation.md         # Week 7: fault → confirmation → restart demo transcript
+├── week8-project-readme.md      # Week 8: final project documentation
+├── week8-report.md              # Week 8: copy of the report generated in the final demo
+└── week8-presentation.pdf       # Week 8: slides
+```
+
+- Runtime outputs produced by the app itself (the generated `output/report.md` and the write-action
+  log `output/audit.log`) stay in `output/`. For submission, copy the demo report to
+  `evaluation/week8-report.md`.
+- A weekly PR includes both this week's code changes and this week's `evaluation/` files.
 
 ---
 
@@ -491,16 +520,16 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 4. Ask: **"payment-api is down, please analyze the cause."**
    - Note: what did the agent answer? Which tools did it call, and in which order?
    - Click "Generate Failure Report" and open `output/report.md`.
-5. Write `setup-notes.md` (in your fork): OS, Python version, the commands you ran,
+5. Write `evaluation/week1-setup-notes.md`: OS, Python version, the commands you ran,
    every problem you hit and how you solved it.
 
 **Deliverable**
-- A pushed commit adding `setup-notes.md` to your fork.
-- Screenshot of the app answering the payment-api question.
+- A pushed commit adding `evaluation/week1-setup-notes.md` to your fork.
+- Screenshot of the app answering the payment-api question, saved as `evaluation/week1-app-screenshot.png`.
 
 **Rubric (10 points)**
 - [ ] App runs locally and answers the sample question — **4 pts**
-- [ ] `setup-notes.md` covers exact commands, versions, and troubleshooting — **3 pts**
+- [ ] `evaluation/week1-setup-notes.md` covers exact commands, versions, and troubleshooting — **3 pts**
 - [ ] At least one clean commit pushed to the fork — **2 pts**
 - [ ] You can explain in one sentence what happened in the app (agent + tools) — **1 pt**
 
@@ -519,7 +548,7 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 
 **Tasks**
 1. Read `app.py`, `agent/ops_agent.py`, `agent/llm.py`, and two tools (`tools/check_service.py`,
-   `tools/search_log.py`). Write `architecture-notes.md` explaining the flow in your own words
+   `tools/search_log.py`). Write `evaluation/week2-architecture-notes.md` explaining the flow in your own words
    (a diagram is welcome, text is fine).
 2. Create branch `week2-add-service`.
 3. Add a new service **`inventory-api`** to `data/services.json`
@@ -528,10 +557,10 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 5. Commit, push, open a Pull Request to `main` on your fork.
 
 **Deliverable**
-- Pull request with `architecture-notes.md` + the `services.json` change.
+- Pull request with `evaluation/week2-architecture-notes.md` + the `services.json` change.
 
 **Rubric (10 points)**
-- [ ] `architecture-notes.md` correctly describes the full request flow — **4 pts**
+- [ ] `evaluation/week2-architecture-notes.md` correctly describes the full request flow — **4 pts**
 - [ ] `inventory-api` added with a valid JSON structure (app does not crash) — **3 pts**
 - [ ] Agent correctly reports the new service's status in the app — **2 pts**
 - [ ] Work submitted via a PR from a branch (not committed directly to `main`) — **1 pt**
@@ -555,17 +584,17 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
    - Remove the "must use real tool data" rule → what changes?
    - Set `temperature: 0` in `config/llm.yaml` → ask the same question twice: is the answer stable?
    - Add a rule that forces the agent to call `check_service` first → does it comply?
-3. Write `prompt-experiments.md`: for each experiment — what you changed, the question you asked,
+3. Write `evaluation/week3-prompt-experiments.md`: for each experiment — what you changed, the question you asked,
    what you observed, and your conclusion.
 4. Keep the prompt version you think works best.
 
 **Deliverable**
-- PR with the improved `agent/prompt.py` and `prompt-experiments.md`.
+- PR with the improved `agent/prompt.py` and `evaluation/week3-prompt-experiments.md`.
 
 **Rubric (10 points)**
 - [ ] Three experiments executed and documented with real observations — **4 pts**
 - [ ] At least one improvement to the system prompt is justified by evidence — **3 pts**
-- [ ] `prompt-experiments.md` explains *why* the change caused the effect — **2 pts**
+- [ ] `evaluation/week3-prompt-experiments.md` explains *why* the change caused the effect — **2 pts**
 - [ ] Changes submitted as a PR — **1 pt**
 
 ---
@@ -631,13 +660,13 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
    - `docker compose down` stops everything cleanly
 
 **Deliverable**
-- PR with the `Dockerfile`s, `docker-compose.yml`, and a "Running the stack" section in `README.md`.
+- PR with the `Dockerfile`s, `docker-compose.yml`, and `evaluation/week5-running-the-stack.md` with the "Running the stack" instructions.
 
 **Rubric (10 points)**
 - [ ] `docker compose up -d` starts the whole stack with no errors — **3 pts**
 - [ ] `payment-api` `/health` responds directly and through nginx — **2 pts**
 - [ ] Stopping the database container makes payment-api log a database connection error — **3 pts**
-- [ ] `README.md` explains how to start/stop the stack in a few commands — **2 pts**
+- [ ] `evaluation/week5-running-the-stack.md` explains how to start/stop the stack in a few commands — **2 pts**
 
 ---
 
@@ -667,7 +696,7 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 5. Reset the fault with `docker compose up -d`.
 
 **Deliverable**
-- PR with `tools/docker_tools.py`, updated `agent/ops_agent.py`, and a `demo/week6-diagnosis.md`
+- PR with `tools/docker_tools.py`, updated `agent/ops_agent.py`, and `evaluation/week6-diagnosis.md`
   containing the question, the tool calls, and the agent's answer.
 
 **Rubric (10 points)**
@@ -708,7 +737,7 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
    → click confirm → container restarts → agent/UI confirms the service is healthy again.
 
 **Deliverable**
-- PR with the restart tool, the confirmation UI, the audit log entry, and `demo/week7-remediation.md`
+- PR with the restart tool, the confirmation UI, the audit log entry, and `evaluation/week7-remediation.md`
   containing the full interaction transcript.
 
 **Rubric (10 points)**
@@ -726,20 +755,20 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 - Communicate your work.
 
 **Topics**
-- README as user manual; reproducible demos
+- Project documentation as a user manual (`evaluation/week8-project-readme.md`); reproducible demos
 - Extending the failure report with Docker evidence
 - Presentation skills: problem → solution → demo → lessons learned
 
 **Tasks**
 1. Integrate the report: "Generate failure report" should include the tool-call evidence
    (container states, log excerpts, metrics) and the remediation result if one happened.
-2. Write the final `README.md`: what the project does, how to set up, how to run, the demo scenario,
-   the safety rules, and a short architecture diagram.
+2. Write the final project documentation in `evaluation/week8-project-readme.md`: what the project does, how to set up, how to run, the demo scenario, the safety rules, and a short architecture diagram.
 3. Prepare and run the **final demo**:
    - `docker compose up -d`
    - select a fault scenario from `scripts/inject_fault.sh` (see [Section 5.5](#55-fault-injection))
    - run the agent investigation → diagnosis → confirmed restart → report
-4. Deliver a **10-minute presentation**.
+   - copy the generated `output/report.md` to `evaluation/week8-report.md`
+4. Deliver a **10-minute presentation**; save the slides as `evaluation/week8-presentation.pdf`.
 
 **Stretch goals (optional, for bonus points)**
 - `docker compose` service restart via compose instead of docker CLI
@@ -748,12 +777,12 @@ Each weekly rubric is scored out of **10 points** (see [Section 6](#6-assessment
 - More fault types: `docker pause`, CPU stress via `docker run stress`, a crash-looping container
 
 **Deliverable**
-- Final PR with the integrated report, final `README.md`, `output/report.md` from the demo, and slides.
+- Final PR with the integrated report, `evaluation/week8-project-readme.md`, `evaluation/week8-report.md` (copy of the demo report), and `evaluation/week8-presentation.pdf` (slides).
 
 **Rubric (10 points + up to 3 bonus)**
 - [ ] End-to-end demo works in one pass without manual fixes — **4 pts**
 - [ ] Report contains evidence from Docker tools — **2 pts**
-- [ ] `README.md` lets another person run the project from scratch — **2 pts**
+- [ ] `evaluation/week8-project-readme.md` lets another person run the project from scratch — **2 pts**
 - [ ] Presentation explains the architecture, safety design, and lessons learned — **2 pts**
 - [ ] Stretch goal(s) implemented and working — **up to 3 bonus pts**
 
@@ -924,8 +953,11 @@ testing the agent.
 ### 6.3 How evidence is collected
 
 - **Pull requests**: every week's work lands as a PR; the mentor reviews before grading.
-- **Demo notes** (`demo/week6-diagnosis.md`, `demo/week7-remediation.md`, Week 8 demo):
-  transcripts of what was actually run — questions, tool calls, answers.
+- **The `evaluation/` folder**: all non-code deliverables (notes, demo transcripts, screenshots,
+  report copies, slides) are committed there using the fixed names listed in
+  [Section 2.4](#24-where-to-put-your-deliverables-the-evaluation-folder).
+- **Demo transcripts** (`evaluation/week6-diagnosis.md`, `evaluation/week7-remediation.md`,
+  Week 8 demo): what was actually run — questions, tool calls, answers.
 - **Git history**: commit per meaningful change, on a branch, with a clear message.
 - Screenshots or short screen recordings are acceptable for the final demo.
 
